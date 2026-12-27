@@ -15,6 +15,12 @@ check() { # check <description> <jq -e filter> <file>
   fi
 }
 
+ok() { echo "  ok   $1"; }
+bad() {
+  echo "  FAIL $1"
+  fails=$((fails + 1))
+}
+
 # Offline stubs. gh answers the few API calls the status script makes; curl answers
 # only the made-up *.example hosts and passes everything else (file://) to the real one.
 mkdir -p "$TMP/bin"
@@ -22,6 +28,7 @@ REAL_CURL="$(command -v curl)"
 cat > "$TMP/bin/gh" << 'STUB'
 #!/usr/bin/env bash
 case "$*" in
+  *graphql*) printf '%s ' "$@" > "$GQL_ARGS"; cat "$GQL_ANSWER" ;;
   *trees/main*) echo "index.md" ;;
   *pulls/101*) echo '{"state":"closed","at":"2026-09-30T10:00:00Z"}' ;; # merged 2 days ago
   *pulls/102*) echo '{"state":"closed","at":"2026-08-01T10:00:00Z"}' ;; # merged 62 days ago
@@ -260,6 +267,30 @@ else
 fi
 check "no drift, no flags" '.hygiene == {"done_but_open":[],"closed_not_done":[],"off_board":[]}' "$TMP/out.json"
 
+# The live query: an organization board, read with one API answer per page.
+echo "Org board:"
+cat > "$TMP/org.json" << 'JSON'
+[{"data":{"organization":{"projectV2":{"items":{"nodes":[
+  {"release":{"name":"AI 2.0"},"status":{"name":"Done"},"content":{"number":7,"title":"t","state":"CLOSED","url":"u/7",
+   "createdAt":"2026-09-01T00:00:00Z","closedAt":"2026-09-20T00:00:00Z","repository":{"name":"a"},
+   "assignees":{"totalCount":0},"labels":{"nodes":[{"name":"goal"}]},"timelineItems":{"nodes":[]}}},
+  {"release":null,"status":null,"content":{}}]}}}}}]
+JSON
+echo '[{"data":{"organization":{"projectV2":null}}}]' > "$TMP/org-denied.json"
+org_run() { # org_run <graphql answer> <out>
+  GQL_ANSWER="$1" GQL_ARGS="$TMP/gql.args" SUITE_STATUS_TOKEN=stub STATUS_ACS="$TMP/acs2.yml" \
+    STATUS_OPEN_ISSUES_FILE="$TMP/drift-open.json" STATUS_OUT="$2" STATUS_NOW=2026-10-02T06:00:00Z \
+    bash scripts/suite-status.sh
+}
+org_run "$TMP/org.json" "$TMP/out-org.json" > /dev/null || bad "the org board's answer should be read"
+check "items come from the organization's answer" '.releases[0].issues == {"done":1,"in_progress":0,"todo":0,"total":1}' "$TMP/out-org.json"
+grep -q "owner=uFawkes" "$TMP/gql.args" && grep -q "number=1" "$TMP/gql.args" && ok "the query asks for uFawkes project 1" || bad "the query should ask for uFawkes project 1"
+if err="$(org_run "$TMP/org-denied.json" "$TMP/out-denied.json" 2>&1 > /dev/null)"; then
+  bad "a board the token can't read should exit non-zero"
+else
+  grep -q "SUITE_STATUS_TOKEN" <<< "$err" && ok "a board the token can't read fails and names the token" || bad "unclear error: $err"
+fi
+
 # AC-STATUS-03: a broken script (bad YAML) exits non-zero.
 echo "Script errors:"
 printf 'not: [a list' > "$TMP/bad.yml"
@@ -273,11 +304,6 @@ fi
 
 # The machine-checked criteria (scripts/checks/). Each runs against a fixture here.
 echo "Checks:"
-ok() { echo "  ok   $1"; }
-bad() {
-  echo "  FAIL $1"
-  fails=$((fails + 1))
-}
 # board checks read the items file suite-status.sh already fetched
 cat > "$TMP/items-bad.json" << 'JSON'
 [{"repo":"R","number":1,"title":"routed","state":"OPEN","release":"Obs 1.0","labels":["goal"]},
