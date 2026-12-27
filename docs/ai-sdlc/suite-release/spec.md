@@ -166,11 +166,12 @@ or simulated one.
 
 #### AC-SUITE-02: Every tracked issue is routed
 
-- **Expected:** Every open issue on Project #7 carries exactly one routing
-  label: `goal` (Claude Code), `model:nemotron-3-ultra` or
-  `model:mimo-v2.6-flash` (OpenCode). The rubric is in `plan.md`
-- **Verification:** A Project view filtered to items with none of the three
-  labels is empty
+- **Expected:** Every open issue on the uFawkes board (project 1) is routed. It
+  carries exactly one of `goal` (Claude Code), `model:nemotron-3-ultra` and
+  `model:mimo-v2.6-flash` (OpenCode), or none of those and exactly one
+  `exec-track:` label (fawkes). The rubric is in `plan.md`
+- **Verification:** `scripts/checks/ac-suite-02.sh` names every open issue that
+  is not routed
 - **Gate for:** Phase 0
 
 #### AC-SUITE-03: Every repo follows, and enforces, the document levels

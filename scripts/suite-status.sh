@@ -265,6 +265,7 @@ jq -n --slurpfile acs "$WORK/results.jsonl" --slurpfile items "$WORK/items.json"
   def route: if (.labels | index("goal")) then "goal"
              elif (.labels | index("model:nemotron-3-ultra")) then "nemotron"
              elif (.labels | index("model:mimo-v2.6-flash")) then "flash"
+             elif ([.labels[] | select(startswith("exec-track:"))] | length == 1) then "exec_track"
              else "unrouted" end;
   def isdone: (.state == "CLOSED") or (.status == "Done");
   ($now | epoch) as $t
@@ -298,7 +299,8 @@ jq -n --slurpfile acs "$WORK/results.jsonl" --slurpfile items "$WORK/items.json"
                         | map({repo, number, title, url, prs: .merged_prs})),
           routing: { goal: ($is | map(select(route == "goal")) | length),
                      nemotron: ($is | map(select(route == "nemotron")) | length),
-                     flash: ($is | map(select(route == "flash")) | length) },
+                     flash: ($is | map(select(route == "flash")) | length),
+                     exec_track: ($is | map(select(route == "exec_track")) | length) },
           pace: { closed_last_28d: ($recent | length),
                   weeks_to_done_estimate:
                     (if ($recent | length) < 3 or ($open | length) == 0 then null
