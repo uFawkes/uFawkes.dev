@@ -253,9 +253,9 @@
 - id: AC-SUITE-04
   release: Suite contracts
   title: Every copy of a DORA event schema matches uFawkesObs
-  check: manual
-  run: ""
-  evidence: https://github.com/paruff/uFawkes.dev/issues/232
+  check: command
+  run: bash scripts/checks/ac-suite-04.sh
+  evidence: ""
 
 - id: AC-SITE-02
   release: Suite contracts

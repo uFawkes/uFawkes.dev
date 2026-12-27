@@ -198,19 +198,16 @@ or simulated one.
 
 - **Expected:** Each DORA event schema a suite repo keeps (uFawkesPipe's
   `contracts/dora-events/`, and the `scripts/testdata/` copy beside each
-  `emit-dora-event.sh`) has the same properties and `required` list as
-  uFawkesObs's `dora/events/*.schema.json` at the release it names
+  `emit-dora-event.sh`) has the same properties, rules and `required` list as
+  uFawkesObs's `dora/events/*.schema.json` at its latest release
 - **Must not:** Validate an event against a local copy that uFawkesObs would
   reject
-- **Verification:** `bash scripts/checks/ac-suite-04.sh`. The script doesn't
-  exist yet (paruff/uFawkes.dev#232); until it does, the evidence is that
-  issue, closed
+- **Verification:** `bash scripts/checks/ac-suite-04.sh` names each copy that
+  differs, and how
 - **Gate for:** none. Rolling, like AC-DOJO-04: it is listed last in
   `acceptance.yml` so it never holds "Next release"
-- **Read 2026-11-13:** uFawkesPipe's deployment schema lacks
-  `first_commit_at` and `pr_merged_at`. uFawkesAI's copy requires
-  `deployment_intent`, which uFawkesObs's schema doesn't define and so
-  rejects
+- **Read 2026-12-27:** seven copies in six repos lack `deployment_intent`, an
+  optional property uFawkesObs added in v1.1.0
 
 #### AC-SITE-02: Each stack page states the version the matrix states
 

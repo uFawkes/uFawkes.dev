@@ -464,7 +464,7 @@ Tracked in paruff/uFawkes.dev#264.
 | AC-SUITE-02      | `scripts/checks/ac-suite-02.sh`                | Daily status build      |
 | AC-SUITE-03      | `scripts/checks/ac-suite-03.sh`                | Daily status build      |
 | AC-SITE-01       | `scripts/checks/ac-site-01.sh`                 | Daily status build      |
-| AC-SUITE-04      | paruff/uFawkes.dev#232, then `ac-suite-04.sh`  | Daily status build      |
+| AC-SUITE-04      | `scripts/checks/ac-suite-04.sh`                | Daily status build      |
 | AC-SITE-02       | paruff/uFawkes.dev#233, then `ac-site-01.sh`   | Daily status build      |
 | AC-AI-01..09     | Manifest and cosign output, template run       | uFawkesAI release notes |
 | AC-DOJO-01..04   | Grep, lab transcripts, same-week releases      | Dojo release notes      |
