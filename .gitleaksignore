@@ -1,0 +1,7 @@
+# Findings a person or agent reviewed: none is a real credential.
+
+# Hashes in a detect-secrets baseline, not secrets.
+1f2986055e8d5be86762fac944d41a962bcbe370:.secrets.baseline:generic-api-key:119
+
+# The public jwt.io example token, a fixture in the secret validator's self-test.
+52b54bf4c002c68395bb625142d99596a54fc672:scripts/test-check-secret-detection.sh:generic-api-key:101
