@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# RETIRED BOARD: this set up paruff project 7. The live board is uFawkes project 1.
 # One-shot setup of Project #7 ("uFawkes Suite Release") for the board workflow:
 # AGENTS.md §8 and docs/ai-sdlc/suite-release/plan.md "The board: statuses, gates and moves".
 # Review, then run once from the repo root:  bash scripts/setup-suite-board.sh

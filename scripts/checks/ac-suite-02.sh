@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# AC-SUITE-02: every open issue on Project #7 carries exactly one routing label
+# AC-SUITE-02: every open issue on the uFawkes board (project 1) carries exactly one routing label
 # (goal, model:nemotron-3-ultra or model:mimo-v2.6-flash).
 #
 # Reads $STATUS_ITEMS_JSON, the Project items suite-status.sh already fetched,

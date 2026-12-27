@@ -85,6 +85,11 @@ was. The board matched GitHub exactly; the gaps were upstream of the page.
 | AC-STATUS-08 | A dead link, unmerged PR or evidence over 30 days old is stale | unit        | `scripts/test-suite-status.sh` (stubbed `gh` and `curl`) |
 | AC-STATUS-09 | Machine-checkable criteria run as commands and name what fails | unit + live | The same tests, plus `make status` against GitHub        |
 
+Since uFawkes.dev#294 the query reads the org board (`uFawkes` project 1). The
+same tests cover the organization answer and a token that can't see the board.
+Not run live yet: the board is private, so `SUITE_STATUS_TOKEN` needs read
+access to the org's projects first.
+
 ## Risks
 
 | Risk                                                      | Mitigation                                                                    |
