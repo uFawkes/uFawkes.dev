@@ -68,12 +68,12 @@ for r in "${REPOS[@]}"; do
     rev="$(python3 -c '
 import sys, yaml
 for r in (yaml.safe_load(open(sys.argv[1])) or {}).get("repos") or []:
-    if str(r.get("repo", "")).lower().rstrip("/").removesuffix(".git").endswith("paruff/ufawkespipe"):
+    if str(r.get("repo", "")).lower().rstrip("/").removesuffix(".git").endswith(("ufawkes/ufawkespipe", "paruff/ufawkespipe")):
         print(r.get("rev", ""))
         break
 ' "$WORK/$r.yaml")" || die "$r: cannot parse config"
     if [[ -n "$rev" && ! -f "$WORK/pipe-manifest-$rev.yaml" ]]; then
-      m="$(gh api "repos/paruff/uFawkesPipe/contents/.pre-commit-hooks.yaml?ref=$rev" --jq .content 2>&1)" \
+      m="$(gh api "repos/uFawkes/uFawkesPipe/contents/.pre-commit-hooks.yaml?ref=$rev" --jq .content 2>&1)" \
         || die "$r: cannot read uFawkesPipe's manifest at $rev: $m"
       printf '%s' "$m" | base64 -d > "$WORK/pipe-manifest-$rev.yaml" || die "cannot decode uFawkesPipe's manifest at $rev"
     fi
@@ -151,7 +151,7 @@ for r in repos:
     hooks = {}  # id -> (stages, language)
     for repo in cfg.get("repos") or []:
         manifest = {}
-        if str(repo.get("repo", "")).lower().rstrip("/").removesuffix(".git").endswith("paruff/ufawkespipe"):
+        if str(repo.get("repo", "")).lower().rstrip("/").removesuffix(".git").endswith(("ufawkes/ufawkespipe", "paruff/ufawkespipe")):
             path = f"{work}/pipe-manifest-{repo.get('rev', '')}.yaml"
             manifest = {m["id"]: m for m in (yaml.safe_load(open(path)) or [])} if os.path.exists(path) else {}
         for h in repo.get("hooks") or []:

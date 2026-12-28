@@ -32,8 +32,9 @@ cat > "$TMP/bin/gh" << STUB
 #!/usr/bin/env bash
 # gh api repos/<owner>/<repo>/contents/.pre-commit-config.yaml --jq .content
 case "\$*" in
-  *repos/paruff/uFawkesPipe/contents/.pre-commit-hooks.yaml?ref=v1.11.0*) base64 < "$FIX/pipe-manifest.yaml" ;;
+  *repos/uFawkes/uFawkesPipe/contents/.pre-commit-hooks.yaml?ref=v1.11.0*) base64 < "$FIX/pipe-manifest.yaml" ;;
   *repos/o/shared/contents/*) base64 < "$FIX/shared.yaml" ;;
+  *repos/o/sharedorg/contents/*) sed 's#github.com/paruff/#github.com/uFawkes/#' "$FIX/shared.yaml" | base64 ;;
   *repos/o/complete/contents/*) base64 < "$FIX/complete.yaml" ;;
   *repos/o/partial/contents/*) base64 < "$FIX/partial.yaml" ;;
   *repos/o/pyonly/contents/*|*repos/o/nolang/contents/*|*repos/o/ignored/contents/*) base64 < "$FIX/types-golangci.yaml" ;;
@@ -41,7 +42,7 @@ case "\$*" in
   *repos/o/tsok/contents/*) base64 < "$FIX/types-tsc.yaml" ;;
   *repos/o/complete/git/trees/*) printf 'src/app.py\nREADME.md\n' ;;
   *repos/o/partial/git/trees/*) printf 'cmd/main.go\nREADME.md\n' ;;
-  *repos/o/shared/git/trees/*) printf 'README.md\n' ;;
+  *repos/o/shared/git/trees/*|*repos/o/sharedorg/git/trees/*) printf 'README.md\n' ;;
   *repos/o/pyonly/git/trees/*|*repos/o/pymypy/git/trees/*) printf 'src/app.py\nsrc/util.py\n' ;;
   *repos/o/nolang/git/trees/*) printf 'README.md\ndocs/guide.md\n' ;;
   *repos/o/ignored/git/trees/*) printf '.opencode/plugins/hooks.ts\ntests/test_a.py\ntemplates/app/x.js\n.agents/y.py\nscripts/test-plugin.mjs\n' ;;
@@ -92,6 +93,9 @@ is "trivy from Pipe counts as dep scan at pre-push" shared dep-iac ok
 is "the parity hook is adopted" shared parity ok
 is "the stamp hooks are adopted" shared stamps ok
 is "a repo without them shows missing" complete parity -
+AUDIT_OWNER=o AUDIT_REPOS="sharedorg" bash scripts/shift-left-audit.sh > "$TMP/out.txt"
+is "Pipe's hooks count under the uFawkes address too" sharedorg sast ok
+is "their stages come from the manifest there too" sharedorg stamps ok
 
 echo "JSON for /status/:"
 jq_is() { # jq_is <description> <jq -e filter>
