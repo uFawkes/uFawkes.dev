@@ -39,6 +39,7 @@ case "$*" in
   *pulls/404*) echo "gh: Not Found (HTTP 404)" >&2; exit 1 ;;
   *paruff/uFawkesAI/releases*) echo "v2.2.0" ;;
   *paruff/uFawkesObs/releases*) echo "v1.0.1" ;;
+  *uFawkes/uFawkesPipe/releases*) echo "v3.1.2" ;;
   *issues/comments/777*) echo '{"state":null,"at":"2026-09-27T10:00:00Z"}' ;; # comment posted 4 days ago
   *issues/55*) echo '{"state":"open","at":null}' ;;                           # its issue is still open
   *) echo "gh stub: unexpected call: $*" >&2; exit 1 ;;
@@ -374,6 +375,9 @@ out="$(bash scripts/checks/ac-ai-05.sh 2>&1)" && bad "AC-AI-05 should fail on a 
   || { grep -q "fawkes: does not pin" <<< "$out" && ok "AC-AI-05 rejects a version tag with no digest" || bad "AC-AI-05 failed for the wrong reason: $out"; }
 printf '| [uFawkesAI](/ai/) | [v2.2.0](https://github.com/paruff/uFawkesAI/releases/tag/v2.2.0) | Released |\n| [uFawkesObs](/obs/) | [v1.0.1](https://github.com/paruff/uFawkesObs/releases/tag/v1.0.1) | Released | [evidence](https://github.com/paruff/uFawkesObs/releases/tag/v1.0.0) |\n' > "$TMP/compat.md"
 COMPAT_FILE="$TMP/compat.md" bash scripts/checks/ac-site-01.sh > /dev/null && ok "AC-SITE-01 passes when every matrix row is the newest release, ignoring links in other columns" || bad "AC-SITE-01 should pass"
+printf '| [uFawkesPipe](/pipe/) | [v2.0.1](https://github.com/uFawkes/uFawkesPipe/releases/tag/v2.0.1) | Released |\n' > "$TMP/compat.md"
+out="$(COMPAT_FILE="$TMP/compat.md" bash scripts/checks/ac-site-01.sh 2>&1)" && bad "AC-SITE-01 should fail on a stale row at the org's address" \
+  || { grep -q "uFawkesPipe: matrix says v2.0.1, newest release is v3.1.2" <<< "$out" && ok "AC-SITE-01 reads links at the org's address" || bad "AC-SITE-01 failed for the wrong reason: $out"; }
 printf '| [uFawkesObs](/obs/) | [v1.0.0](https://github.com/paruff/uFawkesObs/releases/tag/v1.0.0) | Released |\n' > "$TMP/compat.md"
 out="$(COMPAT_FILE="$TMP/compat.md" bash scripts/checks/ac-site-01.sh 2>&1)" && bad "AC-SITE-01 should fail on a stale row" \
   || { grep -q "uFawkesObs: matrix says v1.0.0, newest release is v1.0.1" <<< "$out" && ok "AC-SITE-01 names the stale row" || bad "AC-SITE-01 failed for the wrong reason: $out"; }
