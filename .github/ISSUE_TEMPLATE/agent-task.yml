@@ -1,5 +1,5 @@
 name: Task for an agent
-description: 'Bounded work an agent can pick from "Ready for agent" on Project #7.'
+description: 'Bounded work an agent can pick from "Ready for agent" on the uFawkes board.'
 projects: ["paruff/7"]
 body:
   - type: markdown

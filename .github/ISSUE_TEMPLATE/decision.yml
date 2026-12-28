@@ -1,5 +1,5 @@
 name: Decision for the owner
-description: 'A question only the owner can answer. Goes to "Needs human" on Project #7.'
+description: 'A question only the owner can answer. Goes to "Needs human" on the uFawkes board.'
 title: "Decision: "
 labels: ["question"]
 assignees: ["paruff"]
