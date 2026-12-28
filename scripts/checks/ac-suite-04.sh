@@ -41,11 +41,11 @@ for repo in "${REPOS[@]}"; do
     copies=$((copies + 1))
     event="${BASH_REMATCH[1]}"
     want="$WORK/$event.json"
-    if [[ ! -s "$want" ]] && ! curl -fsS --max-time 30 -o "$want" "$RAW/uFawkesObs/$release/dora/events/$event-event.schema.json" 2> /dev/null; then
+    if [[ ! -s "$want" ]] && ! curl -fsS --retry 3 --max-time 30 -o "$want" "$RAW/uFawkesObs/$release/dora/events/$event-event.schema.json" 2> /dev/null; then
       echo "cannot read uFawkesObs $release dora/events/$event-event.schema.json"
       exit 1
     fi
-    if ! curl -fsS --max-time 30 -o "$WORK/copy.json" "$RAW/$repo/main/$path" 2> /dev/null; then
+    if ! curl -fsS --retry 3 --max-time 30 -o "$WORK/copy.json" "$RAW/$repo/main/$path" 2> /dev/null; then
       echo "$repo: cannot read $path"
       bad=1
       continue
