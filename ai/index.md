@@ -5,14 +5,14 @@ stack_name: uFawkesAI
 stack_color: green
 description: "uFawkesAI — an AI-SDLC template for Claude Code, Copilot, Cursor and Codex. One AGENTS.md, DORA AI Capabilities built in."
 hero: Make your AI agent work the way DORA research says high performers work.
-summary: A GitHub template with one AGENTS.md every agent reads, agent profiles for each pipeline stage, and CI guardrails. v2.0.0 adds a pinned devcontainer image (fawkes-space:2.0.0) and a tested "Use this template" flow.
+summary: A GitHub template with one AGENTS.md every agent reads, four agents that split planning, building, checking and shipping, and CI guardrails.
 coming_soon: false
 repo_url: https://github.com/paruff/uFawkesAI
 repo_name: paruff/uFawkesAI
 features:
   - One AGENTS.md that Claude Code, Copilot, Cursor, Codex and Gemini CLI all load
-  - 14 agent profiles, from spec and design through build, test and review
-  - A 10-step idea-to-deploy golden path and a tested prompt library
+  - Four agents, each with its own limits: planner, builder, verifier and operator
+  - Six stages from plan to maintain, each ending in a file the next stage reads
   - CI that blocks oversized PRs and flags stale docs
   - A weekly metrics script for rework rate, PR revision rate and CI cycle time
 quick_start:
@@ -30,4 +30,4 @@ compose_with:
 
 ## Where this stands
 
-v2.0.0 is released. It adds a devcontainer image you can pin by version (`fawkes-space:2.0.0`) and a template flow that's tested from a clean checkout. See the [v2.0.0 release](https://github.com/paruff/uFawkesAI/releases/tag/v2.0.0) and the [suite release plan](https://github.com/paruff/uFawkes.dev/blob/main/docs/ai-sdlc/suite-release/plan.md).
+v3.3.0 is released. See the [v3.3.0 release](https://github.com/uFawkes/uFawkesAI/releases/tag/v3.3.0) and the [suite release plan](https://github.com/paruff/uFawkes.dev/blob/main/docs/ai-sdlc/suite-release/plan.md).
