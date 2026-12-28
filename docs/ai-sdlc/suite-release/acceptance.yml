@@ -190,7 +190,8 @@
   title: Claims only what works
   check: manual
   run: ""
-  evidence: ""
+  evidence: https://github.com/uFawkes/uFawkesPipe/issues/120#issuecomment-7062233783
+  evidence_date: 2026-11-21
 
 # --- DevX stable (first verified stable 1.x) ------------------------------
 - id: AC-DEVX-01
