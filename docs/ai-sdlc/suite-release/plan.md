@@ -282,7 +282,9 @@ follow [The AI-Native SDLC Playbook](https://claude.com/blog/the-ai-native-sdlc-
 ## Who does what: the routing rubric
 
 Every issue gets exactly one routing label (AC-SUITE-02). Pick the first row
-that matches.
+that matches. fawkes routes with its own `exec-track:` labels instead; exactly
+one of those counts too, on an issue with none of the labels below
+(uFawkes.dev#295, decided 2026-12-27).
 
 This is the playbook's "model routing" applied to the suite. Claude Code on a
 `goal` works with the owner in real time, where judgment and live

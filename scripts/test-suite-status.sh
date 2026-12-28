@@ -223,7 +223,11 @@ STATUS_ACS="$TMP/acs2.yml" STATUS_ITEMS_FILE=scripts/testdata/suite-status-items
 echo "Project data:"
 check "issue counts" '.releases[0].issues == {"done":3,"in_progress":1,"todo":1,"total":5}' "$TMP/out2.json"
 check "blocker listed" '.releases[0].blockers | length == 1 and .[0].number == 111' "$TMP/out2.json"
-check "routing split" '.releases[0].routing == {"goal":2,"nemotron":2,"flash":1}' "$TMP/out2.json"
+check "routing split" '.releases[0].routing == {"goal":2,"nemotron":2,"flash":1,"exec_track":0}' "$TMP/out2.json"
+jq '.[0].labels = ["exec-track: duet"]' scripts/testdata/suite-status-items.json > "$TMP/items-exec.json"
+STATUS_ACS="$TMP/acs2.yml" STATUS_ITEMS_FILE="$TMP/items-exec.json" \
+  STATUS_OUT="$TMP/out-exec.json" STATUS_NOW=2026-10-02T06:00:00Z bash scripts/suite-status.sh > /dev/null
+check "an exec-track issue shows as routed" '.releases[0].routing == {"goal":1,"nemotron":2,"flash":1,"exec_track":1}' "$TMP/out-exec.json"
 check "pace: 3 closed in 28d, 2 open -> 2/(3/4) = 2.7 weeks" '.releases[0].pace == {"closed_last_28d":3,"weeks_to_done_estimate":2.7}' "$TMP/out2.json"
 check "an open issue with a merged PR is listed as likely done" '.releases[0].likely_done | length == 1 and .[0].prs[0].number == 501' "$TMP/out2.json"
 check "issues with no merged PR are not" '.releases[1].likely_done == []' "$TMP/out2.json"
@@ -323,6 +327,17 @@ STATUS_ITEMS_JSON="$TMP/items-ok.json" bash scripts/checks/ac-suite-02.sh > /dev
 out="$(STATUS_ITEMS_JSON="$TMP/items-bad.json" bash scripts/checks/ac-obs-02.sh 2>&1)" && bad "AC-OBS-02 should fail with an open blocker" \
   || { grep -q "R#5" <<< "$out" && ok "AC-OBS-02 names the open Obs 1.0 blocker"; }
 STATUS_ITEMS_JSON="$TMP/items-ok.json" bash scripts/checks/ac-obs-02.sh > /dev/null && ok "AC-OBS-02 ignores blockers in other releases" || bad "AC-OBS-02 should pass"
+
+cat > "$TMP/items-track.json" << 'JSON'
+[{"repo":"T","number":1,"title":"one track","state":"OPEN","labels":["exec-track: duet"]},
+ {"repo":"T","number":2,"title":"goal and a track","state":"OPEN","labels":["goal","exec-track: duet"]},
+ {"repo":"T","number":3,"title":"two tracks","state":"OPEN","labels":["exec-track: duet","exec-track: claude-code-cluster"]},
+ {"repo":"T","number":4,"title":"none","state":"OPEN","labels":["bug"]},
+ {"repo":"T","number":5,"title":"two accepted labels and a track","state":"OPEN","labels":["goal","model:mimo-v2.6-flash","exec-track: duet"]}]
+JSON
+out="$(STATUS_ITEMS_JSON="$TMP/items-track.json" bash scripts/checks/ac-suite-02.sh 2>&1)" && bad "AC-SUITE-02 should fail on two tracks" \
+  || { [[ "$(grep -oE 'T#[0-9]' <<< "$out" | tr '\n' ' ')" == "T#3 T#4 T#5 " ]] \
+    && ok "AC-SUITE-02 counts exactly one exec-track label as routing, alone or beside one accepted label" || bad "AC-SUITE-02 exec-track: $out"; }
 
 # checks that read GitHub, pointed at a file:// tree
 RAW="$TMP/raw"
