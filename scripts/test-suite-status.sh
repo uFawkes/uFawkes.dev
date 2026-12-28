@@ -28,6 +28,9 @@ REAL_CURL="$(command -v curl)"
 cat > "$TMP/bin/gh" << 'STUB'
 #!/usr/bin/env bash
 case "$*" in
+  *releases/latest*) echo "v1.1.0" ;;
+  *uFawkesPipe/git/trees/main*) printf '%s\n' README.md contracts/dora-events/pr-event.schema.json ;;
+  *uFawkesAI/git/trees/main*) echo "scripts/testdata/ufawkesobs-deployment-event.schema.json" ;;
   *graphql*) printf '%s ' "$@" > "$GQL_ARGS"; cat "$GQL_ANSWER" ;;
   *trees/main*) echo "index.md" ;;
   *pulls/101*) echo '{"state":"closed","at":"2026-09-30T10:00:00Z"}' ;; # merged 2 days ago
@@ -374,6 +377,23 @@ COMPAT_FILE="$TMP/compat.md" bash scripts/checks/ac-site-01.sh > /dev/null && ok
 printf '| [uFawkesObs](/obs/) | [v1.0.0](https://github.com/paruff/uFawkesObs/releases/tag/v1.0.0) | Released |\n' > "$TMP/compat.md"
 out="$(COMPAT_FILE="$TMP/compat.md" bash scripts/checks/ac-site-01.sh 2>&1)" && bad "AC-SITE-01 should fail on a stale row" \
   || { grep -q "uFawkesObs: matrix says v1.0.0, newest release is v1.0.1" <<< "$out" && ok "AC-SITE-01 names the stale row" || bad "AC-SITE-01 failed for the wrong reason: $out"; }
+
+obs="$RAW/uFawkesObs/v1.1.0/dora/events"
+mkdir -p "$obs" "$RAW/uFawkesPipe/main/contracts/dora-events" "$RAW/uFawkesAI/main/scripts/testdata"
+printf '{"required":["a","b"],"properties":{"a":{"type":"string","description":"x"},"b":{"enum":["1"]}}}' > "$obs/pr-event.schema.json"
+printf '{"required":["a"],"properties":{"a":{"type":"string"}}}' > "$obs/deployment-event.schema.json"
+printf '{"required":["b","a"],"properties":{"b":{"enum":["1"]},"a":{"type":"string","description":"y"}}}' > "$RAW/uFawkesPipe/main/contracts/dora-events/pr-event.schema.json"
+cp "$obs/deployment-event.schema.json" "$RAW/uFawkesAI/main/scripts/testdata/ufawkesobs-deployment-event.schema.json"
+out="$(bash scripts/checks/ac-suite-04.sh 2>&1)" && grep -q "^2 copies" <<< "$out" && ok "AC-SUITE-04 passes when every copy matches, whatever the order and descriptions" || bad "AC-SUITE-04 should pass: $out"
+printf '{"required":["a"],"properties":{"a":{"type":"string"},"new":{"type":"string"}}}' > "$obs/deployment-event.schema.json"
+out="$(bash scripts/checks/ac-suite-04.sh 2>&1)" && bad "AC-SUITE-04 should fail on a missing property" \
+  || { grep -q "uFawkesAI: scripts/testdata/ufawkesobs-deployment-event.schema.json differs from uFawkesObs v1.1.0: missing new" <<< "$out" && ok "AC-SUITE-04 names the copy and the missing property" || bad "AC-SUITE-04 failed for the wrong reason: $out"; }
+printf '{"required":["a"],"properties":{"a":{"type":"integer"}}}' > "$obs/deployment-event.schema.json"
+out="$(bash scripts/checks/ac-suite-04.sh 2>&1)" && bad "AC-SUITE-04 should fail on a changed type" \
+  || { grep -q "changed a" <<< "$out" && ok "AC-SUITE-04 names a property whose rule changed" || bad "AC-SUITE-04 failed for the wrong reason: $out"; }
+rm "$obs/deployment-event.schema.json"
+out="$(bash scripts/checks/ac-suite-04.sh 2>&1)" && bad "AC-SUITE-04 should fail when it can't read uFawkesObs" \
+  || { grep -q "cannot read uFawkesObs" <<< "$out" && ok "AC-SUITE-04 fails, by name, when a file can't be read" || bad "AC-SUITE-04 unclear error: $out"; }
 unset CHECK_RAW_BASE
 mkdir -p "$TMP/dojo/modules"
 printf 'Module 5 uses Jenkins for CI.\nFour key metrics are tracked.\n[VIDEO PLACEHOLDER]\n' > "$TMP/dojo/modules/m5.md"
