@@ -6,7 +6,7 @@
 # .pipeline.yml from the default branch through `gh api`, and prints a matrix:
 #   pipe_refs      ok = one uFawkesPipe SHA; n = n distinct refs; n/a = calls none
 #   local_copies   ok = none; n = workflow files named like a Pipe reusable
-#   ci_image       ok = the hook job runs in ghcr.io/paruff/ufawkes-ci@sha256:...
+#   ci_image       ok = the hook job runs in ghcr.io/ufawkes/ufawkes-ci@sha256:... (or paruff, before the move)
 #                  (one digest across the suite); else what it runs in
 #   release_match  ok = the uFawkesAI release behind ufawkes-ci's FROM is the one the
 #                  devcontainer's fawkes-space pins; n/a = either side not readable
@@ -96,7 +96,7 @@ PIPE = re.compile(r"^(?:paruff|ufawkes)/ufawkespipe/\.github/workflows/[^@]+@(.+
 SHA = re.compile(r"^[0-9a-f]{40}$")
 # `always()` or `${{ always() }}`, nothing else: `!always()` and `always() && x` don't stamp a failed run.
 ALWAYS = re.compile(r"^(?:always\(\)|\$\{\{\s*always\(\)\s*\}\})$")
-CI_IMAGE = re.compile(r"^ghcr\.io/paruff/ufawkes-ci@sha256:[0-9a-f]{64}$", re.I)
+CI_IMAGE = re.compile(r"^ghcr\.io/(?:ufawkes|paruff)/ufawkes-ci@sha256:[0-9a-f]{64}$", re.I)
 
 
 def get(node, key):

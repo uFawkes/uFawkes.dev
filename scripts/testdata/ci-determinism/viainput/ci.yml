@@ -26,4 +26,4 @@ jobs:
   preflight:
     uses: paruff/uFawkesPipe/.github/workflows/reusable-preflight.yml@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
     with:
-      ci-image: ghcr.io/paruff/ufawkes-ci@sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+      ci-image: ghcr.io/ufawkes/ufawkes-ci@sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
