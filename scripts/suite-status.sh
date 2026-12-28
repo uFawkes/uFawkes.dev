@@ -3,14 +3,15 @@
 #
 # 1. Runs each `check: command` AC in suite-release/acceptance.yml (60s timeout).
 #    A manual AC passes only when `evidence` is a URL.
-# 2. Reads Project #7 (GraphQL) for each item's release, status, labels, dates.
+# 2. Reads the uFawkes org board, project 1 (GraphQL) for each item's release, status, labels, dates.
 # 3. Writes the R3 JSON and prints a terminal summary.
 #
 # Exit non-zero only when the SCRIPT breaks (bad YAML, API error). A failing
 # AC is a result, not a script error.
 #
 # Environment:
-#   SUITE_STATUS_TOKEN  token with read:project (used as GH_TOKEN for the query)
+#   SUITE_STATUS_TOKEN  token that can read the uFawkes org's projects (the board is
+#                       private; used as GH_TOKEN for the query)
 #   STATUS_ITEMS_FILE   read project items from this JSON file instead of the
 #                       API (tests; shape: see scripts/testdata/suite-status-items.json)
 #   STATUS_NOW          override "now" (ISO 8601 UTC), for reproducible tests
@@ -24,8 +25,8 @@ cd "$(dirname "$0")/.."
 ACS="${STATUS_ACS:-docs/ai-sdlc/suite-release/acceptance.yml}"
 OUT="${STATUS_OUT:-_data/suite_status.json}"
 NOW="${STATUS_NOW:-$(date -u +%Y-%m-%dT%H:%M:%SZ)}"
-OWNER="paruff"
-PROJECT=7
+OWNER="uFawkes"
+PROJECT=1
 TIMEOUT=60
 
 die() {
@@ -67,10 +68,10 @@ if [[ -n "${STATUS_ITEMS_FILE:-}" ]]; then
 else
   command -v gh > /dev/null || die "gh is required"
   export GH_TOKEN="${SUITE_STATUS_TOKEN:-${GH_TOKEN:-}}"
-  [[ -n "$GH_TOKEN" ]] || die "no token: set SUITE_STATUS_TOKEN (fine-grained PAT, read:project)"
+  [[ -n "$GH_TOKEN" ]] || die "no token: set SUITE_STATUS_TOKEN (read access to the $OWNER org's projects)"
   # shellcheck disable=SC2016
   QUERY='query($owner:String!, $number:Int!, $endCursor:String) {
-    user(login:$owner) { projectV2(number:$number) {
+    organization(login:$owner) { projectV2(number:$number) {
       items(first:100, after:$endCursor) {
         pageInfo { hasNextPage endCursor }
         nodes {
@@ -91,8 +92,10 @@ else
     } }
   }'
   gh api graphql --paginate --slurp -f query="$QUERY" -F owner="$OWNER" -F number="$PROJECT" \
-    > "$WORK/raw.json" || die "Project #$PROJECT query failed"
-  jq '[ .[].data.user.projectV2.items.nodes[]
+    > "$WORK/raw.json" || die "the $OWNER project $PROJECT query failed: can SUITE_STATUS_TOKEN read the org's projects?"
+  jq -e 'all(.[]; .data.organization.projectV2 != null)' "$WORK/raw.json" > /dev/null \
+    || die "cannot see $OWNER project $PROJECT: SUITE_STATUS_TOKEN needs read access to the org's projects"
+  jq '[ .[].data.organization.projectV2.items.nodes[]
         | select(.content.number != null)
         | { release: (.release.name // ""), status: (.status.name // ""),
             number: .content.number, title: .content.title, state: .content.state,
@@ -103,7 +106,7 @@ else
             merged_prs: ([.content.timelineItems.nodes[] | (.source // .subject // {})
                           | select(.merged == true)
                           | {repo: .repository.name, number, url}] | unique) } ]' "$WORK/raw.json" > "$WORK/items.json" \
-    || die "cannot parse the Project #$PROJECT response"
+    || die "cannot parse the $OWNER project $PROJECT response"
 fi
 # The checks that look at the board (AC-SUITE-02, AC-OBS-02) read this file, so
 # they and the dashboard always see the same data.
@@ -251,7 +254,7 @@ done
 # --- 3. assemble the R3 document -------------------------------------------
 RUN_URL=""
 if [[ -n "${GITHUB_RUN_ID:-}" ]]; then
-  RUN_URL="${GITHUB_SERVER_URL:-https://github.com}/${GITHUB_REPOSITORY:-paruff/uFawkes.dev}/actions/runs/${GITHUB_RUN_ID}"
+  RUN_URL="${GITHUB_SERVER_URL:-https://github.com}/${GITHUB_REPOSITORY:-uFawkes/uFawkes.dev}/actions/runs/${GITHUB_RUN_ID}"
 fi
 
 mkdir -p "$(dirname "$OUT")"

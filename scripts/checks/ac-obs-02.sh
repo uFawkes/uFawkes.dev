@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # AC-OBS-02: no open release blockers for uFawkesObs v1.0.0.
 #
-# A blocker is an open Project #7 item in the "Obs 1.0" release carrying the
+# A blocker is an open item on the uFawkes board (project 1) in the "Obs 1.0" release carrying the
 # `release-blocker` label. Reads $STATUS_ITEMS_JSON (see ac-suite-02.sh).
 set -euo pipefail
 
