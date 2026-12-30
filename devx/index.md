@@ -7,8 +7,8 @@ description: "Golden paths, developer experience workflows, and IDP templates fo
 hero: Golden paths for platform adoption.
 summary: Templates, paved roads, and platform enablement workflows for faster developer onboarding.
 coming_soon: false
-latest_version: v1.5.1
-release_date: 2026-12-28
+latest_version: v1.6.0
+release_date: 2026-12-30
 repo_url: https://github.com/paruff/ufawkesdevx
 repo_name: paruff/ufawkesdevx
 features:
