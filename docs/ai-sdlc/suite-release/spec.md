@@ -113,7 +113,7 @@ does the same job.
 | **uFawkesDojo** | ✅          | `docs/ai-sdlc/compose-curriculum/` ✅; `0.2` ❌ | Rebase `compose-curriculum/plan.md` on the new order: Dojo `0.2` before any stack lab                             |
 | **uFawkesObs**  | ✅          | `docs/ai-sdlc/v1.0.0/` ✅                       | paruff/uFawkesObs#534 (dead uFawkesRes panels, `TBD` SQL in the tier table)                                       |
 | **uFawkesPipe** | ✅          | `docs/ai-sdlc/v2.0.0/` ✅                       | Consolidate the 3 spec files, 2 design files and `plan-for-the-day.md`                                            |
-| **uFawkesDevX** | ✅          | `docs/ai-sdlc/first-verified-stable/` ✅        | Move root `specification.md`/`design.md`/`plan.md` in; remove uFawkesRes references                               |
+| **uFawkesDevX** | ✅          | `docs/ai-sdlc/1.6.1/` ✅                        | Move root `specification.md`/`design.md`/`plan.md` in; remove uFawkesRes references                               |
 | **fawkes**      | ✅          | `docs/ai-sdlc/tracer-bullet-alpha/` ✅          | Mark `ADR-004 jenkins 4 ci` superseded by ADR-036                                                                 |
 
 ## 2. Release acceptance criteria
