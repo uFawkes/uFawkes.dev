@@ -17,6 +17,9 @@ bad="$(jq -r '
   | "\(.repo)#\(.number) has \(routing | length) routing and \(track | length) exec-track labels: \(.title[0:60])"' "$items")"
 
 if [[ -n "$bad" ]]; then
+  # Line 1 names every one: the status page keeps only the first three lines.
+  refs="$(sed 's/ has .*//' <<< "$bad" | paste -sd, - | sed 's/,/, /g')"
+  echo "$(wc -l <<< "$bad" | tr -d ' ') open issues need exactly one routing label: $refs"
   printf '%s\n' "$bad"
   exit 1
 fi

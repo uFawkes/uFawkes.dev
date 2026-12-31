@@ -148,3 +148,13 @@ gradient runs between two neighbouring neutrals, so the error is small but
 not zero). The data is the real acceptance checks run locally plus the
 fixture issue list, not live Project #7. No real readers have tried the new
 layout (AC-STATUS-07 is still open).
+
+### Verification for naming every unrouted issue (#295)
+
+The status page keeps the first three lines of a failing check, so AC-SUITE-02 showed three issues at a time and
+three more after each fix. Its first line now gives the count and names them all. The drift issues this repo opens
+itself carry `goal` and `claude-code` from the start, so they don't fail the check.
+
+- `bash scripts/test-suite-status.sh`: "counts and names every unrouted issue on its first line".
+- `bash scripts/test-shift-left-drift.sh`: "routed when it opens, so AC-SUITE-02 stays green".
+- After the merge: the detail of AC-SUITE-02 in `/status/suite_status.json` names every one left, or the check passes.

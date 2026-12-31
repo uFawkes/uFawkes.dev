@@ -68,5 +68,6 @@ for name, now in cur.items():
             subprocess.run(["gh", "label", "create", label, "--repo", repo, "--color", "d93f0b",
                             "--description", "A shift-left check regressed in a suite repo"], check=False)
             label_made = True
-        gh("issue", "create", "--repo", repo, "--title", f"shift-left drift: {name}", "--label", label, "--body", body)
+        gh("issue", "create", "--repo", repo, "--title", f"shift-left drift: {name}", "--label", label,
+           "--label", "goal", "--label", "claude-code", "--body", body)
 PY
