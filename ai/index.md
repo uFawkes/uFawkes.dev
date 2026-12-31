@@ -30,4 +30,4 @@ compose_with:
 
 ## Where this stands
 
-v3.3.0 is released. See the [v3.3.0 release](https://github.com/uFawkes/uFawkesAI/releases/tag/v3.3.0) and the [suite release plan](https://github.com/paruff/uFawkes.dev/blob/main/docs/ai-sdlc/suite-release/plan.md).
+v3.3.1 is released. See the [v3.3.1 release](https://github.com/uFawkes/uFawkesAI/releases/tag/v3.3.1) and the [suite release plan](https://github.com/paruff/uFawkes.dev/blob/main/docs/ai-sdlc/suite-release/plan.md).
