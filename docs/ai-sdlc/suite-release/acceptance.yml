@@ -199,7 +199,10 @@
   title: Runs without uFawkesRes
   check: manual
   run: ""
-  evidence: ""
+  # DevX v1.6.1, clean Linux runner. Transcript and limits: uFawkesDevX
+  # docs/ai-sdlc/first-verified-stable/evidence-1.6.1.md
+  evidence: https://github.com/uFawkes/uFawkesDevX/actions/runs/52836226611
+  evidence_date: 2026-12-30
 
 # --- fawkes Alpha ----------------------------------------------------------
 - id: AC-FAWKES-01
