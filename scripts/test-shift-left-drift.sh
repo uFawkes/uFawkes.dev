@@ -68,6 +68,7 @@ echo "A regression opens one issue:"
 run "$TMP/sast-bad.json" "$TMP/ok.json"
 check "one issue created" test "$(calls create)" = 1
 check "titled for the repo, labeled" grep -q -- "--title shift-left drift: A.*--label shift-left-drift" "$TMP/calls"
+check "routed when it opens, so AC-SUITE-02 stays green" grep -q -- "--label goal --label claude-code" "$TMP/calls"
 check "naming the column in the marker" grep -q "<!-- drift: sast -->" "$TMP/calls"
 check "repo B is untouched" test "$(grep -c 'drift: B' "$TMP/calls" || true)" = 0
 

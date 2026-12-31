@@ -340,8 +340,11 @@ cat > "$TMP/items-track.json" << 'JSON'
  {"repo":"T","number":5,"title":"two accepted labels and a track","state":"OPEN","labels":["goal","model:mimo-v2.6-flash","exec-track: duet"]}]
 JSON
 out="$(STATUS_ITEMS_JSON="$TMP/items-track.json" bash scripts/checks/ac-suite-02.sh 2>&1)" && bad "AC-SUITE-02 should fail on two tracks" \
-  || { [[ "$(grep -oE 'T#[0-9]' <<< "$out" | tr '\n' ' ')" == "T#3 T#4 T#5 " ]] \
+  || { [[ "$(tail -n +2 <<< "$out" | grep -oE 'T#[0-9]' | tr '\n' ' ')" == "T#3 T#4 T#5 " ]] \
     && ok "AC-SUITE-02 counts exactly one exec-track label as routing, alone or beside one accepted label" || bad "AC-SUITE-02 exec-track: $out"; }
+# suite-status.sh keeps the first three lines and 300 characters, so line 1 has to name them all.
+[[ "${out%%$'\n'*}" == "3 open issues need exactly one routing label: T#3, T#4, T#5" ]] \
+  && ok "AC-SUITE-02 counts and names every unrouted issue on its first line" || bad "AC-SUITE-02 first line: ${out%%$'\n'*}"
 
 # checks that read GitHub, pointed at a file:// tree
 RAW="$TMP/raw"
