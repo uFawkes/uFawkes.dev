@@ -31,6 +31,7 @@ cd "$(dirname "$0")/.." || exit 1
 SUITES=(
   "test-check-secret-detection ^scripts/(test-)?check-secret-detection\.sh$"
   "test-emit-dora-event ^scripts/(test-)?emit-dora-event\.sh$|^scripts/testdata/ufawkesobs-"
+  "test-send-deploy-event ^scripts/(test-)?send-deploy-event\.sh$|^\.github/workflows/deploy\.yml$"
   "test-artifact-chain ^scripts/(test-)?check-artifact-chain\.sh$"
   "test-dojo-feedback-intent ^scripts/(test-)?dojo-feedback-intent\.sh$"
   "test-shift-left-drift ^scripts/(test-)?shift-left-drift\.sh$"
