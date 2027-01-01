@@ -5,6 +5,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.1](https://github.com/uFawkes/uFawkes.dev/compare/v1.3.0...v1.3.1) (2027-01-01)
+
+
+### Fixed
+
+* **devx:** match the start commands to the DevX README ([#326](https://github.com/uFawkes/uFawkes.dev/issues/326)) ([b8e9294](https://github.com/uFawkes/uFawkes.dev/commit/b8e929456db821a0e393df8351a2e4d3cb52ab47))
+* **infra:** name every unrouted issue in AC-SUITE-02 ([#295](https://github.com/uFawkes/uFawkes.dev/issues/295)) ([#321](https://github.com/uFawkes/uFawkes.dev/issues/321)) ([0bd435c](https://github.com/uFawkes/uFawkes.dev/commit/0bd435ce9b92ab51296647a206d1c9e287cfa38d))
+
+
+### Docs
+
+* **docs:** bring the DevX, Obs and fawkes versions up to date ([#324](https://github.com/uFawkes/uFawkes.dev/issues/324)) ([5e6fe20](https://github.com/uFawkes/uFawkes.dev/commit/5e6fe20cb50ed241c8836de8b594158214ea9731))
+* **docs:** bring the version table up to today's releases ([#320](https://github.com/uFawkes/uFawkes.dev/issues/320)) ([03cf670](https://github.com/uFawkes/uFawkes.dev/commit/03cf67022de5a813a500fa2b1c19c943ed61a8ad))
+* **docs:** follow the DevX release docs move to ai-sdlc/1.6.1 ([#325](https://github.com/uFawkes/uFawkes.dev/issues/325)) ([48c7251](https://github.com/uFawkes/uFawkes.dev/commit/48c72519270971b2ad6075d673d69996e89bd67e))
+* **docs:** record the DevX 1.6.1 clean-host evidence for AC-DEVX-01 ([#323](https://github.com/uFawkes/uFawkes.dev/issues/323)) ([72fc7c0](https://github.com/uFawkes/uFawkes.dev/commit/72fc7c0fbfe1cbb33346e8fe1620ffc3d6e2ddea))
+
 ## [1.3.0](https://github.com/uFawkes/uFawkes.dev/compare/v1.2.0...v1.3.0) (2026-12-30)
 
 
