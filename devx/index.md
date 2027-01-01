@@ -18,9 +18,11 @@ features:
   - Documentation-as-code for platform knowledge
   - Education layer for platform adoption best practices
 quick_start:
-  - git clone https://github.com/paruff/ufawkesdevx.git
-  - cd ufawkesdevx
-  - make network build up
+  - git clone https://github.com/uFawkes/uFawkesDevX.git
+  - cd uFawkesDevX
+  - cp .env.example .env
+  - echo "DOCKER_GID=$(make -s check-gid)" >> .env
+  - make up
 compose_with:
   - name: uFawkesObs
     url: /obs/
