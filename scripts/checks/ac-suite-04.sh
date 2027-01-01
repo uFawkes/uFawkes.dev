@@ -41,7 +41,8 @@ for repo in "${REPOS[@]}"; do
     copies=$((copies + 1))
     event="${BASH_REMATCH[1]}"
     want="$WORK/$event.json"
-    if [[ ! -s "$want" ]] && ! curl -fsS --retry 3 --max-time 30 -o "$want" "$RAW/uFawkesObs/$release/dora/events/$event-event.schema.json" 2> /dev/null; then
+    # Ask for the file too: curl 8.14.1 exits 0 when --retry meets a missing file:// path, as in the tests.
+    if [[ ! -s "$want" ]] && { ! curl -fsS --retry 3 --max-time 30 -o "$want" "$RAW/uFawkesObs/$release/dora/events/$event-event.schema.json" 2> /dev/null || [[ ! -s "$want" ]]; }; then
       echo "cannot read uFawkesObs $release dora/events/$event-event.schema.json"
       exit 1
     fi
